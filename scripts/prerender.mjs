@@ -46,3 +46,16 @@ for (const path of paths) {
   await writeFile(outPath, html);
   console.log(`[prerender] wrote ${outPath} (${res.status}, ${html.length} bytes)`);
 }
+
+// The treatment pages used to live under /treatments/. Static hosting cannot
+// send a 301, so each old address gets a small page that points to the new
+// one (canonical link plus an instant refresh).
+for (const path of paths) {
+  if (!path.startsWith("/facial-treatments/")) continue;
+  const oldPath = path.replace("/facial-treatments/", "/treatments/");
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="https://freshfacespasd.com${path}"><meta http-equiv="refresh" content="0; url=${path}"></head><body><p>This page has moved to <a href="${path}">${path}</a>.</p></body></html>`;
+  const outDir = join(root, "dist/client", oldPath);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, "index.html"), html);
+  console.log(`[prerender] redirect ${oldPath} -> ${path}`);
+}

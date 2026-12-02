@@ -35,7 +35,7 @@ export const Route = createFileRoute("/facial-for-men")({
         }),
         breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Treatments", path: "/treatments/" },
+          { name: "Treatments", path: "/facial-treatments/" },
           { name: service.name, path: PATH },
         ]),
       ],
@@ -125,7 +125,7 @@ function FacialForMen() {
           <RelatedPages
             items={[
               {
-                path: "/treatments/",
+                path: "/facial-treatments/",
                 title: "All treatments",
                 text: "Facials, peels, dermaplaning and more, each with its own page, price and time.",
               },

@@ -1,4 +1,4 @@
-import { SITE_URL } from "~/lib/site";
+import { GOOGLE_PLACE_URL, SITE_URL } from "~/lib/site";
 
 export const SHARE_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const SHARE_TITLE = "Fresh Face Spa — Mission Valley, San Diego";
@@ -20,6 +20,7 @@ export const BUSINESS_SCHEMA = {
       description:
         "Boutique esthetician studio in Mission Valley, San Diego. Corrective, results-driven facials and fascia facial massage with Raquel Cartlidge.",
       telephone: "+1-619-755-9045",
+      hasMap: GOOGLE_PLACE_URL,
       founder: { "@type": "Person", name: "Raquel Cartlidge" },
       address: {
         "@type": "PostalAddress",

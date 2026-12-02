@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
+import type { Review } from "~/lib/reviews";
 import type { MenuService } from "~/lib/services";
 import {
   BOOKING_URL,
+  GOOGLE_PLACE_URL,
   GOOGLE_REVIEW_COUNT,
   LOCATIONS,
   MAPS_URL_MISSION_VALLEY,
@@ -325,7 +327,14 @@ export function CtaBand({
             </a>
           </p>
           <p className="text-sm text-ivory/80">
-            Rated 5 stars by {GOOGLE_REVIEW_COUNT} clients on Google.
+            <a
+              href={GOOGLE_PLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:text-ivory hover:underline"
+            >
+              Rated 5 stars by {GOOGLE_REVIEW_COUNT} clients on Google.
+            </a>
           </p>
         </address>
       </div>
@@ -355,5 +364,54 @@ export function RelatedPages({
         </a>
       ))}
     </div>
+  );
+}
+
+// Client reviews, quoted from Google.
+export function ReviewCards({ reviews }: { reviews: Review[] }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {reviews.map((r) => (
+        <figure key={r.name} className="card flex flex-col">
+          <p
+            role="img"
+            aria-label="5 out of 5 stars"
+            className="text-lg tracking-[0.2em] text-gold-display"
+          >
+            ★★★★★
+          </p>
+          <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">
+            &ldquo;{r.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-5 text-sm text-mute">
+            <span className="font-semibold text-gold">{r.name}</span> ·{" "}
+            <a
+              href={GOOGLE_PLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:text-gold hover:underline"
+            >
+              Google review
+            </a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export function ReviewsNote() {
+  return (
+    <p className="mt-8 text-sm text-mute">
+      Rated 5 stars by {GOOGLE_REVIEW_COUNT} clients on Google.{" "}
+      <a
+        href={GOOGLE_PLACE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
+      >
+        Read more reviews on Google →
+      </a>
+    </p>
   );
 }

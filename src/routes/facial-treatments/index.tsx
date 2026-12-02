@@ -13,12 +13,12 @@ import { breadcrumbSchema, pageHead } from "~/lib/seo";
 import { SERVICES } from "~/lib/services";
 import { SITE_URL, g } from "~/lib/site";
 
-const PATH = "/treatments/";
+const PATH = "/facial-treatments/";
 
 const DESCRIPTION =
   "Every treatment at Fresh Face Spa in Mission Valley, San Diego: facials, peels, dermaplaning, microneedling and more, with prices and times.";
 
-export const Route = createFileRoute("/treatments/")({
+export const Route = createFileRoute("/facial-treatments/")({
   head: () =>
     pageHead({
       title: "Facials & Skin Treatments in San Diego | Fresh Face Spa",

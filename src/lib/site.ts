@@ -9,8 +9,13 @@ export const PHONE_TEL = "tel:+16197559045";
 // Stated by Raquel (Dec 2026). Update as the number grows.
 export const GOOGLE_REVIEW_COUNT = 89;
 
-export const MAPS_URL_MISSION_VALLEY =
-  "https://www.google.com/maps/search/?api=1&query=1640+Camino+Del+Rio+N+Ste+206+San+Diego+CA+92108";
+// Fresh Face Spa's own Google Business listing, built from its place ID. It
+// opens the listing with directions and the Reviews tab (checked Dec 2026:
+// 5.0 stars, 89 reviews).
+export const GOOGLE_PLACE_URL =
+  "https://www.google.com/maps/search/?api=1&query=Fresh+Face+Spa&query_place_id=ChIJnfI7I7FV2YARB1gNNPPH9_I";
+
+export const MAPS_URL_MISSION_VALLEY = GOOGLE_PLACE_URL;
 
 // Every location shown on the new pages and in the structured data. Raquel is
 // not renewing the Chula Vista contract in February 2027: when it ends, set

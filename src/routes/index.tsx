@@ -10,10 +10,12 @@ import {
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { ReviewCards, ReviewsNote } from "~/components/blocks";
 import { SiteFooter, SiteHeader } from "~/components/chrome";
+import { HOME_REVIEWS } from "~/lib/reviews";
 import { SERVICES } from "~/lib/services";
 import type { MenuService } from "~/lib/services";
-import { BOOKING_URL, g } from "~/lib/site";
+import { BOOKING_URL, GOOGLE_PLACE_URL, g } from "~/lib/site";
 import { BUSINESS_SCHEMA, SHARE_DESCRIPTION, SHARE_TITLE, pageHead } from "~/lib/seo";
 
 const IMAGES = {
@@ -333,6 +335,7 @@ function Home() {
           <Services />
           <Gallery />
           <Process />
+          <Reviews />
           <Hours />
           <Contact />
         </main>
@@ -909,6 +912,25 @@ function Process() {
   );
 }
 
+/* ---------------------------------- Reviews -------------------------------- */
+
+function Reviews() {
+  return (
+    <section id="reviews" aria-label="Client reviews" className="bg-sage-soft/50 py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <p className="eyebrow">Reviews</p>
+        <h2 className="mt-4 font-display text-4xl font-medium leading-tight tracking-tight text-gold-display sm:text-5xl">
+          Kind words from <span className="italic text-gold-display">clients</span>
+        </h2>
+        <div className="mt-12">
+          <ReviewCards reviews={HOME_REVIEWS} />
+        </div>
+        <ReviewsNote />
+      </div>
+    </section>
+  );
+}
+
 /* ----------------------------------- Hours --------------------------------- */
 
 function Hours() {
@@ -981,7 +1003,7 @@ function Contact() {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=1640+Camino+Del+Rio+N+Ste+206+San+Diego+CA+92108"
+                  href={GOOGLE_PLACE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline-offset-4 transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-sage-deep rounded"
