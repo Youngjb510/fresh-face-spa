@@ -6,8 +6,8 @@ export const BOOKING_URL =
 export const PHONE_DISPLAY = "(619) 755-9045";
 export const PHONE_TEL = "tel:+16197559045";
 
-// Stated by Raquel (Nov 2026). Update as the number grows.
-export const GOOGLE_REVIEW_COUNT = 79;
+// Stated by Raquel (Dec 2026). Update as the number grows.
+export const GOOGLE_REVIEW_COUNT = 89;
 
 export const MAPS_URL_MISSION_VALLEY =
   "https://www.google.com/maps/search/?api=1&query=1640+Camino+Del+Rio+N+Ste+206+San+Diego+CA+92108";
