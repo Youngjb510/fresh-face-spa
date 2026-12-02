@@ -9,6 +9,9 @@ export function getRouter() {
     // statically-built site is served from a subpath (e.g. `/fresh-face-spa/`).
     // For the SSR/live site this is "/", keeping existing behavior unchanged.
     basepath: import.meta.env.BASE_URL,
+    // Static hosting serves each page as /page/index.html, so URLs end in a
+    // slash. Keep whichever form was requested instead of redirecting.
+    trailingSlash: "preserve",
     defaultPreload: "intent",
     scrollRestoration: true,
     defaultNotFoundComponent: () => <p>Not found</p>,
