@@ -20,7 +20,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Dermaplaning Facial with Peel",
     slug: "dermaplaning-facial-with-peel",
-    page: "/treatments/dermaplaning-facial-with-peel/",
+    page: "/facial-treatments/dermaplaning-facial-with-peel/",
     price: "$200",
     duration: "70 min",
     copy: "Reveal your smoothest, most radiant complexion with this high performance dual treatment. Instant radiance. Leaves skin noticeably brighter, silky smooth and glowing after a single session. Deeper product penetration removes the barrier layer so serums and active ingredients work more effectively.",
@@ -31,7 +31,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Customized Facial",
     slug: "customized-facial",
-    page: "/treatments/customized-facial/",
+    page: "/facial-treatments/customized-facial/",
     price: "$125",
     duration: "70 min",
     copy: "Tailored specifically to your skin's unique needs. This fully personalized treatment delivers maximum results by addressing your specific concern.",
@@ -42,7 +42,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Chemical Peel with Facial",
     slug: "chemical-peel-with-facial",
-    page: "/treatments/chemical-peel-with-facial/",
+    page: "/facial-treatments/chemical-peel-with-facial/",
     price: "$175",
     duration: "75 min",
     copy: "Combine the ultimate relaxation with clinical grade resurfacing. This targeted treatment pairs the restorative steps of a classic facial — deep cleansing, gentle extraction — with an advanced chemical peel tailored to your specific skin goals.",
@@ -53,7 +53,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "No Peel, Peel — Bio Skin",
     slug: "no-peel-peel-bio-skin",
-    page: "/treatments/no-peel-peel-bio-skin/",
+    page: "/facial-treatments/no-peel-peel-bio-skin/",
     price: "$225",
     duration: "60 min",
     copy: "Experience maximum skin transformation with zero downtime. Bio RePeel CI3 Blue is an innovative 35% TCA biphasic chemical peel that bypasses the epidermis to work directly within deeper layers of the skin (Bio Skin Bio Repeel CI3).",
@@ -64,7 +64,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Liquid Microneedling (needle-less)",
     slug: "liquid-microneedling",
-    page: "/treatments/liquid-microneedling/",
+    page: "/facial-treatments/liquid-microneedling/",
     price: "$175",
     duration: "75 min",
     copy: "Our Bio micro needling — 10 million spicules — ensures optimal stimulation for collagen production and skin rejuvenation. It offers a manual treatment that replaces traditional microneedling and chemical peels.",
@@ -75,7 +75,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Microdermabrasion",
     slug: "microdermabrasion",
-    page: "/treatments/microdermabrasion/",
+    page: "/facial-treatments/microdermabrasion/",
     price: "$135",
     duration: "70 min",
     copy: "Refresh and polish your skin with this advanced physical exfoliation treatment. It sweeps away dull, dead skin cells and clears clogged pores to instantly reveal a softer, brighter and more refined skin surface.",
@@ -86,7 +86,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Hydra Glow Facial",
     slug: "hydra-glow-facial",
-    page: "/treatments/hydra-glow-facial/",
+    page: "/facial-treatments/hydra-glow-facial/",
     price: "$175",
     duration: "75 min",
     copy: "Experience the ultimate deep cleanse and instant glow with our advanced hydro-dermabrasion treatment. This treatment can even skin tone, help treat acne, and reduce the appearance of enlarged pores and fine lines.",
@@ -97,7 +97,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Oxygen Glow Facial",
     slug: "oxygen-glow-facial",
-    page: "/treatments/oxygen-glow-facial/",
+    page: "/facial-treatments/oxygen-glow-facial/",
     price: "$200",
     duration: "70 min",
     copy: "A rejuvenating facial utilizing pure oxygen delivery and OxygenCeuticals formulated ampoules to deeply hydrate, refresh skin tone, and restore a clear, natural glow.",
@@ -108,7 +108,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Firming Peptide Facial",
     slug: "firming-peptide-facial",
-    page: "/treatments/firming-peptide-facial/",
+    page: "/facial-treatments/firming-peptide-facial/",
     price: "$135",
     duration: "80 min",
     copy: "Renew, rebuild and lift aging or sluggish skin with this advanced anti-aging treatment. Instant firming & tightening delivers an immediate lifting effect, smoothing fine lines and softening deep wrinkles.",
@@ -119,7 +119,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Teen Clarifying Facial",
     slug: "teen-clarifying-facial",
-    page: "/treatments/teen-clarifying-facial/",
+    page: "/facial-treatments/teen-clarifying-facial/",
     price: "$90",
     duration: "60 min",
     copy: "Designed specifically for adolescent skin, this gentle yet effective facial addresses the unique skin changes caused by hormonal shifts, excess oil production and early breakouts.",
@@ -141,7 +141,7 @@ export const SERVICES: MenuService[] = [
   {
     name: "Back Facial",
     slug: "back-facial",
-    page: "/treatments/back-facial/",
+    page: "/facial-treatments/back-facial/",
     price: "$80",
     duration: "60 min",
     copy: "Treat a hard-to-reach area to the same deep-cleansing and skin-refining care as a classic facial.",

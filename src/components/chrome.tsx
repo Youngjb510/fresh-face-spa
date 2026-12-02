@@ -7,13 +7,12 @@ import { BOOKING_URL, g } from "~/lib/site";
 // to the homepage first.
 const SECTION_LINKS = [
   { id: "about", label: "About" },
-  { id: "services", label: "Services" },
   { id: "hours", label: "Hours" },
   { id: "contact", label: "Contact" },
 ];
 
 export const PAGE_LINKS = [
-  { path: "/treatments/", label: "All treatments" },
+  { path: "/facial-treatments/", label: "Services" },
   { path: "/facial-for-men/", label: "Facials for men" },
   { path: "/high-end-esthetician/", label: "High-end esthetician" },
   { path: "/gift-cards/", label: "Gift cards" },
@@ -27,7 +26,7 @@ function sectionHref(id: string, home: boolean) {
 export function SiteHeader({ home = false }: { home?: boolean }) {
   const navLinks = [
     { href: sectionHref("about", home), label: "About" },
-    { href: sectionHref("services", home), label: "Services" },
+    { href: g("/facial-treatments/"), label: "Services" },
     { href: g("/gift-cards/"), label: "Gift cards" },
     { href: sectionHref("hours", home), label: "Hours" },
     { href: sectionHref("contact", home), label: "Contact" },

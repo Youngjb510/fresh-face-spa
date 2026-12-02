@@ -6,10 +6,13 @@ import {
   HeroActions,
   PageHero,
   RelatedPages,
+  ReviewCards,
+  ReviewsNote,
   Section,
   SectionHead,
 } from "~/components/blocks";
 import { PageShell } from "~/components/chrome";
+import { ALL_REVIEWS } from "~/lib/reviews";
 import { pageHead } from "~/lib/seo";
 import { getService } from "~/lib/services";
 import { g } from "~/lib/site";
@@ -142,6 +145,19 @@ function HighEndEsthetician() {
 
       <Section tone="linen">
         <SectionHead
+          eyebrow="Reviews"
+          title="What clients"
+          accent="say"
+          aside="In their own words, from Google."
+        />
+        <div className="mt-12">
+          <ReviewCards reviews={ALL_REVIEWS} />
+        </div>
+        <ReviewsNote />
+      </Section>
+
+      <Section>
+        <SectionHead
           eyebrow="Treatments"
           title="A few"
           accent="favorites"
@@ -170,7 +186,7 @@ function HighEndEsthetician() {
         </ul>
         <p className="mt-8 text-sm">
           <a
-            href={g("/treatments/")}
+            href={g("/facial-treatments/")}
             className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
           >
             See every treatment →
@@ -178,7 +194,7 @@ function HighEndEsthetician() {
         </p>
       </Section>
 
-      <Section>
+      <Section tone="linen">
         <SectionHead eyebrow="Keep exploring" title="More from" accent="the studio" />
         <div className="mt-12">
           <RelatedPages
@@ -189,7 +205,7 @@ function HighEndEsthetician() {
                 text: "The Gentleman's Facial, $125, for shaving stress, congestion and razor burn.",
               },
               {
-                path: "/treatments/",
+                path: "/facial-treatments/",
                 title: "All treatments",
                 text: "Facials, peels, dermaplaning and more, each with its own page, price and time.",
               },

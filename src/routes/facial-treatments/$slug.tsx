@@ -23,7 +23,7 @@ function lookup(slug: string) {
   return { service, page };
 }
 
-export const Route = createFileRoute("/treatments/$slug")({
+export const Route = createFileRoute("/facial-treatments/$slug")({
   loader: ({ params }) => {
     lookup(params.slug);
     return null;
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/treatments/$slug")({
         }),
         breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Treatments", path: "/treatments/" },
+          { name: "Treatments", path: "/facial-treatments/" },
           { name: service.name, path: service.page },
         ]),
       ],
@@ -106,7 +106,7 @@ function TreatmentPage() {
         </div>
         <p className="mt-8 text-sm">
           <a
-            href={g("/treatments/")}
+            href={g("/facial-treatments/")}
             className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
           >
             See every treatment →

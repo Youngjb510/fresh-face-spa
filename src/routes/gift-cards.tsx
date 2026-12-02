@@ -47,7 +47,7 @@ function GiftCards() {
           <a href={PHONE_TEL} className="btn-primary">
             Call {PHONE_DISPLAY}
           </a>
-          <a href={g("/treatments/")} className="btn-ghost">
+          <a href={g("/facial-treatments/")} className="btn-ghost">
             See treatments
           </a>
         </div>
@@ -126,7 +126,7 @@ function GiftCards() {
                 text: "The Gentleman's Facial, $125, made for men's skin.",
               },
               {
-                path: "/treatments/oxygen-glow-facial/",
+                path: "/facial-treatments/oxygen-glow-facial/",
                 title: "For a glow",
                 text: "The Oxygen Glow Facial, $200, to deeply hydrate and refresh skin tone.",
               },
