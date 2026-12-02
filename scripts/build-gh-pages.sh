@@ -32,12 +32,12 @@ echo "[build-gh-pages] static site ready in dist/client/"
 
 # Sanity checks: every referenced gallery image must exist in the output.
 missing=0
-for f in $(grep -o '/gallery/[^"'"'"']*\.jpg' dist/client/index.html | sort -u); do
+for f in $(find dist/client -name index.html -exec cat {} + | grep -o '/gallery/[^"'"'"']*\.jpg' | sort -u); do
   rel="${f#/}"
   if [ ! -f "dist/client/$rel" ]; then
     echo "MISSING: $rel"
     missing=1
   fi
 done
-[ "$missing" -eq 0 ] && echo "[build-gh-pages] all gallery images referenced in index.html exist in dist/client/gallery"
+[ "$missing" -eq 0 ] && echo "[build-gh-pages] all gallery images referenced by every page exist in dist/client/gallery"
 exit 0

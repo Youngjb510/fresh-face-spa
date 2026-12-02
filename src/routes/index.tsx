@@ -10,14 +10,11 @@ import {
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-const BOOKING_URL =
-  "https://www.yocale.com/widget/fresh-face-spa?locations=170951";
-
-// Base path for asset URLs. Vite's `base` (import.meta.env.BASE_URL) is "/" for
-// the SSR/live site, and "/fresh-face-spa/" for the GitHub Pages static build.
-// All gallery image references MUST go through `g()` so they resolve correctly
-// when the site is served from a subpath (e.g. https://<user>.github.io/fresh-face-spa/).
-const g = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+import { SiteFooter, SiteHeader } from "~/components/chrome";
+import { SERVICES } from "~/lib/services";
+import type { MenuService } from "~/lib/services";
+import { BOOKING_URL, g } from "~/lib/site";
+import { BUSINESS_SCHEMA, SHARE_DESCRIPTION, SHARE_TITLE, pageHead } from "~/lib/seo";
 
 const IMAGES = {
   hero: g("/gallery/9-P1029012.jpg"),
@@ -62,140 +59,11 @@ const ABOUT_START = 1;
 const GALLERY_START = 5;
 const CONTACT_START = GALLERY_START + GALLERY_IMAGES.length;
 
-const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#hours", label: "Hours" },
-  { href: "#contact", label: "Contact" },
-];
-
 const FOCUS_AREAS = [
   { title: "Acne", copy: "Calming, congestion-clearing treatments that respect your barrier." },
   { title: "Pigmentation", copy: "Brightening exfoliation and renewal to even out tone." },
   { title: "Sensitivity", copy: "Gentle, fragrance-free rituals that soothe reactive skin." },
   { title: "Age management", copy: "Firming actives and massage for a rested, lifted look." },
-];
-
-type MenuService = {
-  name: string;
-  price: string;
-  duration: string | null;
-  copy: string;
-  idealFor: string | null;
-  included: string[];
-  addOns: string[];
-  tag?: string;
-};
-
-const SERVICES: MenuService[] = [
-  {
-    name: "Dermaplaning Facial with Peel",
-    price: "$200",
-    duration: "70 min",
-    copy: "Reveal your smoothest, most radiant complexion with this high performance dual treatment. Instant radiance. Leaves skin noticeably brighter, silky smooth and glowing after a single session. Deeper product penetration removes the barrier layer so serums and active ingredients work more effectively.",
-    idealFor: "Dry, dull, uneven skin tone, sun damage and large pores.",
-    included: ["Double Cleanse", "Enzyme", "Dermaplaning", "Peel", "Facial massage (hand & shoulder)", "Serum infusion", "LED light"],
-    addOns: [],
-  },
-  {
-    name: "Customized Facial",
-    price: "$125",
-    duration: "60 min",
-    copy: "Tailored specifically to your skin's unique needs. This fully personalized treatment delivers maximum results by addressing your specific concern.",
-    idealFor: "All skin types, including sensitive, congested, dry or aging skin.",
-    included: ["Double Cleanse", "Exfoliation (enzyme mask)", "Extraction/steam", "Mask (depends on your skin type)", "Facial massage (hand & shoulder)", "LED light", "Serum, moisturizer, SPF"],
-    addOns: ["Dermaplaning — $25", "Microdermabrasion — $30"],
-  },
-  {
-    name: "Chemical Peel with Facial",
-    price: "$175",
-    duration: "70 min",
-    copy: "Combine the ultimate relaxation with clinical grade resurfacing. This targeted treatment pairs the restorative steps of a classic facial — deep cleansing, gentle extraction — with an advanced chemical peel tailored to your specific skin goals.",
-    idealFor: "Anti-aging, sun damaged, hyperpigmentation or breakout prone skin.",
-    included: ["Double cleanse", "Light exfoliation", "Extraction (if needed)", "Facial massage (hand & shoulder)", "Chemical peel Jessner by Circadia"],
-    addOns: [],
-  },
-  {
-    name: "No Peel, Peel — Bio Skin",
-    price: "$225",
-    duration: null,
-    copy: "Experience maximum skin transformation with zero downtime. Bio RePeel CI3 Blue is an innovative 35% TCA biphasic chemical peel that bypasses the epidermis to work directly within deeper layers of the skin (Bio Skin Bio Repeel CI3).",
-    idealFor: "Blocked pores, acne, hyperpigmentation, melasma, fine lines and wrinkles.",
-    included: ["Double cleanse", "Exfoliation", "LED light", "Facial massage (hand & shoulder)", "Face mask", "Serum"],
-    addOns: ["Dermaplaning — $25"],
-  },
-  {
-    name: "Liquid Microneedling (needle-less)",
-    price: "$175",
-    duration: "70 min",
-    copy: "Our Bio micro needling — 10 million spicules — ensures optimal stimulation for collagen production and skin rejuvenation. It offers a manual treatment that replaces traditional microneedling and chemical peels.",
-    idealFor: "Hyperpigmentation, dull skin, uneven skin tone, acne scars and texture.",
-    included: ["Double cleanse", "Exfoliation", "Light extraction (if needed) / steam", "Facial massage (hand & shoulder)", "Mask", "Serum, SPF"],
-    addOns: [],
-  },
-  {
-    name: "Microdermabrasion",
-    price: "$135",
-    duration: "60 min",
-    copy: "Refresh and polish your skin with this advanced physical exfoliation treatment. It sweeps away dull, dead skin cells and clears clogged pores to instantly reveal a softer, brighter and more refined skin surface.",
-    idealFor: null,
-    included: ["Double cleanse", "Exfoliation", "Light extraction/steam", "Mask", "Facial massage (hand & shoulder)", "LED light", "Serum, moisturizer, SPF"],
-    addOns: [],
-  },
-  {
-    name: "Hydra Glow Facial",
-    price: "$175",
-    duration: "70 min",
-    copy: "Experience the ultimate deep cleanse and instant glow with our advanced hydro-dermabrasion treatment. This treatment can even skin tone, help treat acne, and reduce the appearance of enlarged pores and fine lines.",
-    idealFor: null,
-    included: ["Double cleanse", "Exfoliation (enzyme mask)", "Extraction/steam", "RF skin tightening", "Facial massage (hand & shoulder)", "Mask", "LED light", "Serum, moisturizer, SPF"],
-    addOns: ["Dermaplaning — $25"],
-  },
-  {
-    name: "Oxygen Glow Facial",
-    price: "$200",
-    duration: "60 min",
-    copy: "A rejuvenating facial utilizing pure oxygen delivery and OxygenCeuticals formulated ampoules to deeply hydrate, refresh skin tone, and restore a clear, natural glow.",
-    idealFor: null,
-    included: ["Double cleanse", "Light exfoliation", "Customized oxygen infusion misting", "Signature facial & shoulder massage", "Protective barrier hydration"],
-    addOns: [],
-  },
-  {
-    name: "Firming Peptide Facial",
-    price: "$135",
-    duration: "70 min",
-    copy: "Renew, rebuild and lift aging or sluggish skin with this advanced anti-aging treatment. Instant firming & tightening delivers an immediate lifting effect, smoothing fine lines and softening deep wrinkles.",
-    idealFor: null,
-    included: ["Double cleanse", "Exfoliation", "Facial massage (hand & shoulder)", "Mask (firming peptide)", "LED light", "Serum, moisturizer, SPF"],
-    addOns: ["Dermaplaning — $20"],
-  },
-  {
-    name: "Teen Clarifying Facial",
-    price: "$90",
-    duration: null,
-    copy: "Designed specifically for adolescent skin, this gentle yet effective facial addresses the unique skin changes caused by hormonal shifts, excess oil production and early breakouts.",
-    idealFor: null,
-    included: ["Double Cleanse", "Exfoliation", "Light extraction (if needed) / steam", "Mask", "Serum, moisturizer, SPF"],
-    addOns: [],
-  },
-  {
-    name: "The Gentleman's Facial",
-    price: "$125",
-    duration: null,
-    copy: "Tailored specifically to the distinct needs of men's skin, this treatment addresses daily shaving stress, congestion, and environmental fatigue. Key focus: calming, hydrating, deep pore cleansing.",
-    idealFor: null,
-    included: ["Deep pore cleansing", "Gentle exfoliation to prevent ingrown hairs", "Clinical botanical hydration to calm razor burn", "Signature 10-minute face, neck & shoulder massage"],
-    addOns: [],
-  },
-  {
-    name: "Back Facial",
-    price: "$80",
-    duration: "60 min",
-    copy: "Treat a hard-to-reach area to the same deep-cleansing and skin-refining care as a classic facial.",
-    idealFor: null,
-    included: ["Double cleanse", "Exfoliation", "Extraction (if needed)", "Back massage", "Mask"],
-    addOns: ["Microdermabrasion — $25"],
-  },
 ];
 
 const DAYS = [
@@ -441,6 +309,16 @@ function PhotosLightboxProvider({
 }
 
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead({
+      title: "Fresh Face Spa — Boutique Esthetician Studio in Mission Valley, San Diego",
+      description:
+        "Fresh Face Spa is a boutique esthetician studio in Mission Valley, San Diego. Corrective and relaxing skincare with owner Raquel Cartlidge — acne, pigmentation, sensitivity, age management, and fascia facial massage. Open every day 10am–7pm.",
+      path: "/",
+      ogTitle: SHARE_TITLE,
+      ogDescription: SHARE_DESCRIPTION,
+      schema: BUSINESS_SCHEMA,
+    }),
   component: Home,
 });
 
@@ -448,7 +326,7 @@ function Home() {
   return (
     <PhotosLightboxProvider photos={PG_PHOTOS}>
       <div className="min-h-dvh bg-ivory text-ink">
-        <Header />
+        <SiteHeader home />
         <main>
           <Hero />
           <About />
@@ -458,7 +336,7 @@ function Home() {
           <Hours />
           <Contact />
         </main>
-        <Footer />
+        <SiteFooter home />
         <ChatWidget />
       </div>
     </PhotosLightboxProvider>
@@ -466,31 +344,6 @@ function Home() {
 }
 
 /* ---------------------------------- Header --------------------------------- */
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a
-          href="#top"
-          className="font-display text-xl font-semibold tracking-tight text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2 rounded"
-        >
-          Fresh Face <span className="italic text-gold">Spa</span>
-        </a>
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary !px-5 !py-2.5">
-          Book Now
-        </a>
-      </div>
-    </header>
-  );
-}
 
 /* ----------------------------------- Hero ---------------------------------- */
 
@@ -799,6 +652,14 @@ function ServiceRow({ s }: { s: MenuService }) {
               </ul>
             </div>
           ) : null}
+          <p className="mt-5 text-sm">
+            <a
+              href={g(s.page)}
+              className="font-semibold text-gold underline-offset-4 transition-colors hover:text-gold-display hover:underline"
+            >
+              More about {s.name} →
+            </a>
+          </p>
           <a
             href={BOOKING_URL}
             target="_blank"
@@ -1168,6 +1029,14 @@ function Contact() {
                   Monday – Sunday · 10:00 AM – 7:00 PM
                 </span>
               </p>
+              <p className="pl-8 text-sm">
+                <a
+                  href={g("/how-to-find-us/")}
+                  className="font-semibold text-ivory underline-offset-4 hover:underline"
+                >
+                  Parking &amp; directions →
+                </a>
+              </p>
               <div className="mt-6 border-t border-ivory/15 pt-5">
                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white">
                   Chula Vista
@@ -1312,39 +1181,6 @@ function Contact() {
 }
 
 /* ---------------------------------- Footer --------------------------------- */
-
-function Footer() {
-  return (
-    <footer className="border-t border-line bg-ivory py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 text-center sm:px-8 md:flex-row md:text-left">
-        <div>
-          <p className="font-display text-lg font-semibold text-gold">
-            Fresh Face <span className="italic text-gold">Spa</span>
-          </p>
-          <p className="mt-1 text-sm text-mute">
-            Boutique esthetician studio · Mission Valley, San Diego
-          </p>
-        </div>
-        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-6 text-sm text-mute">
-          {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
-              {l.label}
-            </a>
-          ))}
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link font-semibold text-gold"
-          >
-            Book Now
-          </a>
-        </nav>
-        <p className="text-sm text-faint">© {new Date().getFullYear()} Fresh Face Spa</p>
-      </div>
-    </footer>
-  );
-}
 
 /* -------------------------------- Chat widget ------------------------------- */
 
