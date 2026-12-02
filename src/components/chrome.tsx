@@ -14,7 +14,6 @@ const SECTION_LINKS = [
 export const PAGE_LINKS = [
   { path: "/facial-treatments/", label: "Services" },
   { path: "/facial-for-men/", label: "Facials for men" },
-  { path: "/high-end-esthetician/", label: "High-end esthetician" },
   { path: "/gift-cards/", label: "Gift cards" },
   { path: "/how-to-find-us/", label: "How to find us" },
 ];

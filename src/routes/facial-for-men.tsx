@@ -130,11 +130,6 @@ function FacialForMen() {
                 text: "Facials, peels, dermaplaning and more, each with its own page, price and time.",
               },
               {
-                path: "/high-end-esthetician/",
-                title: "Meet Raquel",
-                text: "The owner-run studio behind Fresh Face Spa, and the training behind it.",
-              },
-              {
                 path: "/gift-cards/",
                 title: "Gift certificates",
                 text: "Gift certificates from $50 to $200, with no expiration.",
