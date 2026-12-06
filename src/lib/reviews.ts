@@ -33,3 +33,10 @@ export const REVIEWS = {
 } satisfies Record<string, Review>;
 
 export const HOME_REVIEWS: Review[] = [REVIEWS.erin, REVIEWS.cendy, REVIEWS.izaya];
+export const ALL_REVIEWS: Review[] = [
+  REVIEWS.erin,
+  REVIEWS.cendy,
+  REVIEWS.izaya,
+  REVIEWS.yoli,
+  REVIEWS.melissa,
+];

@@ -130,6 +130,11 @@ function GiftCards() {
                 title: "For a glow",
                 text: "The Oxygen Glow Facial, $200, to deeply hydrate and refresh skin tone.",
               },
+              {
+                path: "/high-end-esthetician/",
+                title: "For someone special",
+                text: "Meet Raquel and explore the treatments she offers.",
+              },
             ]}
           />
         </div>
