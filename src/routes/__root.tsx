@@ -9,6 +9,8 @@ import type { ReactNode } from "react";
 import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "~/lib/seo";
 import appCss from "~/styles/app.css?url";
 
+const GOOGLE_TAG_ID = "GTM-N7LCX84Q";
+
 export const Route = createRootRoute({
   // Site-wide tags only. Each page sets its own title, description, canonical
   // link and og:url through pageHead() (src/lib/seo.ts).
@@ -36,6 +38,13 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: SHARE_IMAGE },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
+    // Google tag (requested by Kate, SEO). Rendered on every page; keep to one tag per page.
+    scripts: [
+      { src: `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`, async: true },
+      {
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+      },
+    ],
   }),
   notFoundComponent: () => <div>Page not found</div>,
   component: RootComponent,
