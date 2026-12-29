@@ -263,6 +263,12 @@ export function GoodToKnow({ s }: { s: MenuService }) {
           </a>
         </p>
       </div>
+      {s.goodToKnow?.map((item) => (
+        <div key={item.label} className="card">
+          <p className="eyebrow">{item.label}</p>
+          <p className="mt-3 text-sm leading-relaxed text-mute">{item.text}</p>
+        </div>
+      ))}
     </div>
   );
 }

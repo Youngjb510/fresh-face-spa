@@ -14,6 +14,8 @@ export type MenuService = {
   slug: string;
   // Path of this treatment's own page.
   page: string;
+  // Extra facts the client supplied, shown in the "Good to know" section.
+  goodToKnow?: { label: string; text: string }[];
 };
 
 export const SERVICES: MenuService[] = [
@@ -51,17 +53,6 @@ export const SERVICES: MenuService[] = [
     addOns: [],
   },
   {
-    name: "No Peel, Peel — Bio Skin",
-    slug: "no-peel-peel-bio-skin",
-    page: "/facial-treatments/no-peel-peel-bio-skin/",
-    price: "$225",
-    duration: "60 min",
-    copy: "Experience maximum skin transformation with zero downtime. Bio RePeel CI3 Blue is an innovative 35% TCA biphasic chemical peel that bypasses the epidermis to work directly within deeper layers of the skin (Bio Skin Bio Repeel CI3).",
-    idealFor: "Blocked pores, acne, hyperpigmentation, melasma, fine lines and wrinkles.",
-    included: ["Double cleanse", "Exfoliation", "LED light", "Facial massage (hand & shoulder)", "Face mask", "Serum"],
-    addOns: ["Dermaplaning — $25"],
-  },
-  {
     name: "Liquid Microneedling (needle-less)",
     slug: "liquid-microneedling",
     page: "/facial-treatments/liquid-microneedling/",
@@ -82,6 +73,16 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Exfoliation", "Light extraction/steam", "Mask", "Facial massage (hand & shoulder)", "LED light", "Serum, moisturizer, SPF"],
     addOns: [],
+    goodToKnow: [
+      {
+        label: "Aftercare",
+        text: "No steam, avoid sun exposure, no gym for 24 hours, and drink lots of water.",
+      },
+      {
+        label: "Adding it to another treatment",
+        text: "If microdermabrasion is being added to another treatment, wait 2 weeks or until any redness is gone.",
+      },
+    ],
   },
   {
     name: "Hydra Glow Facial",
@@ -106,14 +107,14 @@ export const SERVICES: MenuService[] = [
     addOns: [],
   },
   {
-    name: "Firming Peptide Facial",
-    slug: "firming-peptide-facial",
-    page: "/facial-treatments/firming-peptide-facial/",
+    name: "Anti Aging Facial",
+    slug: "anti-aging-facial",
+    page: "/facial-treatments/anti-aging-facial/",
     price: "$135",
     duration: "80 min",
     copy: "Renew, rebuild and lift aging or sluggish skin with this advanced anti-aging treatment. Instant firming & tightening delivers an immediate lifting effect, smoothing fine lines and softening deep wrinkles.",
     idealFor: null,
-    included: ["Double cleanse", "Exfoliation", "Facial massage (hand & shoulder)", "Mask (firming peptide)", "LED light", "Serum, moisturizer, SPF"],
+    included: ["Double cleanse", "Exfoliation", "Facial massage (hand & shoulder)", "Mask (lifting & firming)", "LED light", "Serum, moisturizer, SPF"],
     addOns: ["Dermaplaning — $20"],
   },
   {
@@ -126,6 +127,16 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double Cleanse", "Exfoliation", "Light extraction (if needed) / steam", "Mask", "Serum, moisturizer, SPF"],
     addOns: [],
+    goodToKnow: [
+      {
+        label: "Age & consent",
+        text: "Teens can start at age 15 with a parent-signed consent.",
+      },
+      {
+        label: "How often",
+        text: "Frequency depends on the severity of the skin; best every month.",
+      },
+    ],
   },
   {
     name: "The Gentleman's Facial",
@@ -137,6 +148,16 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Deep pore cleansing", "Gentle exfoliation to prevent ingrown hairs", "Clinical botanical hydration to calm razor burn", "Signature 10-minute face, neck & shoulder massage"],
     addOns: [],
+    goodToKnow: [
+      {
+        label: "Beard & shaving",
+        text: "Can be done with a beard; shaving before the facial is fine.",
+      },
+      {
+        label: "How often",
+        text: "Recommended every month or 3–4 weeks.",
+      },
+    ],
   },
   {
     name: "Back Facial",

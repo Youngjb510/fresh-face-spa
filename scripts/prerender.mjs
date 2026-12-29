@@ -50,12 +50,29 @@ for (const path of paths) {
 // The treatment pages used to live under /treatments/. Static hosting cannot
 // send a 301, so each old address gets a small page that points to the new
 // one (canonical link plus an instant refresh).
+const redirect = (fromPath, toPath) =>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="https://freshfacespasd.com${toPath}"><meta http-equiv="refresh" content="0; url=${toPath}"></head><body><p>This page has moved to <a href="${toPath}">${toPath}</a>.</p></body></html>`;
+
+async function writeRedirect(fromPath, toPath) {
+  const outDir = join(root, "dist/client", fromPath);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, "index.html"), redirect(fromPath, toPath));
+  console.log(`[prerender] redirect ${fromPath} -> ${toPath}`);
+}
+
 for (const path of paths) {
   if (!path.startsWith("/facial-treatments/")) continue;
   const oldPath = path.replace("/facial-treatments/", "/treatments/");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="https://freshfacespasd.com${path}"><meta http-equiv="refresh" content="0; url=${path}"></head><body><p>This page has moved to <a href="${path}">${path}</a>.</p></body></html>`;
-  const outDir = join(root, "dist/client", oldPath);
-  await mkdir(outDir, { recursive: true });
-  await writeFile(join(outDir, "index.html"), html);
-  console.log(`[prerender] redirect ${oldPath} -> ${path}`);
+  await writeRedirect(oldPath, path);
+}
+
+// Treatments that were renamed or removed. Both the old /facial-treatments/
+// address and its older /treatments/ equivalent point at the live page.
+const MOVED = {
+  "/facial-treatments/firming-peptide-facial/": "/facial-treatments/anti-aging-facial/",
+  "/facial-treatments/no-peel-peel-bio-skin/": "/facial-treatments/",
+};
+for (const [fromPath, toPath] of Object.entries(MOVED)) {
+  await writeRedirect(fromPath, toPath);
+  await writeRedirect(fromPath.replace("/facial-treatments/", "/treatments/"), toPath);
 }

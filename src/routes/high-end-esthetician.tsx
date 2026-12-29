@@ -25,7 +25,6 @@ const DESCRIPTION =
 // Signature treatments shown as a short menu on this page.
 const MENU = [
   "Dermaplaning Facial with Peel",
-  "No Peel, Peel — Bio Skin",
   "Hydra Glow Facial",
   "Oxygen Glow Facial",
   "Liquid Microneedling (needle-less)",
