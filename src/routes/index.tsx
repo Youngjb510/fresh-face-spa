@@ -107,7 +107,7 @@ const CONCERNS: {
   {
     id: "aging",
     label: "Aging & fine lines",
-    service: "Firming Peptide Facial",
+    service: "Anti Aging Facial",
     copy: "Age-management facials pair firming actives and lymphatic technique with our signature fascia facial massage to support elasticity, tone, and a rested, lifted look.",
   },
 ];

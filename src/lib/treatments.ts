@@ -38,7 +38,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentPage> = {
     lede: "Tailored specifically to your skin's unique needs. This fully personalized treatment addresses your specific concern.",
     image: "/gallery/13-P1029022.jpg",
     imageAlt: ROOM,
-    related: ["oxygen-glow-facial", "hydra-glow-facial", "firming-peptide-facial"],
+    related: ["oxygen-glow-facial", "hydra-glow-facial", "anti-aging-facial"],
   },
   "chemical-peel-with-facial": {
     category: "Advanced skin treatment",
@@ -50,19 +50,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentPage> = {
     lede: "Clinical grade resurfacing combined with the relaxation of a classic facial, tailored to your skin goals.",
     image: "/gallery/28-P1029054.jpg",
     imageAlt: ROOM,
-    related: ["dermaplaning-facial-with-peel", "no-peel-peel-bio-skin", "liquid-microneedling"],
-  },
-  "no-peel-peel-bio-skin": {
-    category: "Advanced skin treatment",
-    seoTitle: "No Peel, Peel (Bio Skin) in San Diego | Fresh Face Spa",
-    description:
-      "Bio Skin Bio RePeel, a biphasic chemical peel with zero downtime, in Mission Valley, San Diego. $225 · 60 min. Book online at Fresh Face Spa.",
-    headline: "The no-peel",
-    accent: "peel",
-    lede: "Maximum skin transformation with zero downtime: a biphasic chemical peel that works within the deeper layers of the skin.",
-    image: "/gallery/4-P1029005.jpg",
-    imageAlt: "Skincare products on the shelf beside the Raquel Cartlidge, Licensed Esthetician nameplate",
-    related: ["chemical-peel-with-facial", "liquid-microneedling", "dermaplaning-facial-with-peel"],
+    related: ["dermaplaning-facial-with-peel", "liquid-microneedling"],
   },
   "liquid-microneedling": {
     category: "Advanced skin treatment",
@@ -74,7 +62,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentPage> = {
     lede: "Bio micro needling with 10 million spicules: a manual treatment that replaces traditional microneedling and chemical peels.",
     image: "/gallery/20-P1029042.jpg",
     imageAlt: ROOM,
-    related: ["no-peel-peel-bio-skin", "microdermabrasion", "hydra-glow-facial"],
+    related: ["microdermabrasion", "hydra-glow-facial", "dermaplaning-facial-with-peel"],
   },
   "microdermabrasion": {
     category: "Exfoliation & skin renewal",
@@ -110,13 +98,13 @@ export const TREATMENT_PAGES: Record<string, TreatmentPage> = {
     lede: "A rejuvenating facial using pure oxygen delivery and OxygenCeuticals ampoules to deeply hydrate, refresh skin tone and restore a clear, natural glow.",
     image: "/gallery/39-P1029083.jpg",
     imageAlt: "Esthetician Raquel Cartlidge smiling beside the misting steamer in the treatment room",
-    related: ["hydra-glow-facial", "customized-facial", "firming-peptide-facial"],
+    related: ["hydra-glow-facial", "customized-facial", "anti-aging-facial"],
   },
-  "firming-peptide-facial": {
+  "anti-aging-facial": {
     category: "Advanced skin treatment",
-    seoTitle: "Firming Peptide Facial in San Diego | Fresh Face Spa",
+    seoTitle: "Anti Aging Facial in San Diego | Fresh Face Spa",
     description:
-      "Anti-aging firming peptide facial in Mission Valley, San Diego: instant lifting and smoother fine lines. $135 · 80 min. Book online at Fresh Face Spa.",
+      "Anti aging facial in Mission Valley, San Diego: instant lifting and smoother fine lines. $135 · 80 min. Book online at Fresh Face Spa.",
     headline: "An anti-aging facial for",
     accent: "firmer skin",
     lede: "Renew, rebuild and lift aging or sluggish skin, with instant firming and tightening for an immediate lifting effect.",

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   CtaBand,
+  GoodToKnow,
   HeroActions,
   PageHero,
   RelatedPages,
@@ -116,6 +117,13 @@ function FacialForMen() {
       </Section>
 
       <Section tone="linen">
+        <SectionHead eyebrow="Good to know" title="Before you" accent="book" />
+        <div className="mt-12">
+          <GoodToKnow s={service} />
+        </div>
+      </Section>
+
+      <Section>
         <SectionHead
           eyebrow="Keep exploring"
           title="More from"
