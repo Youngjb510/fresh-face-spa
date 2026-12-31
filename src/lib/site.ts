@@ -17,9 +17,8 @@ export const GOOGLE_PLACE_URL =
 
 export const MAPS_URL_MISSION_VALLEY = GOOGLE_PLACE_URL;
 
-// Every location shown on the new pages and in the structured data. Raquel is
-// not renewing the Chula Vista contract in February 2027: when it ends, set
-// `active: false` (or delete the entry) and every page and the schema follow.
+// Every location shown on the pages and in the structured data. Mission Valley
+// is the studio's only location.
 export const LOCATIONS = [
   {
     id: "mission-valley",
@@ -27,13 +26,6 @@ export const LOCATIONS = [
     active: true,
     lines: ["1640 Camino Del Rio N, Ste 206, Rm 116", "San Diego, CA 92108"],
     hours: "Monday – Sunday · 10:00 AM – 7:00 PM",
-  },
-  {
-    id: "chula-vista",
-    name: "Chula Vista",
-    active: true,
-    lines: ["Sola Salon Studios, 940 Eastlake Parkway, Suite 16", "Chula Vista, CA 91914"],
-    hours: "Open Sundays & Mondays only · 10:00 AM – 7:00 PM",
   },
 ] as const;
 

@@ -68,7 +68,7 @@ function HighEndEsthetician() {
       >
         <HeroActions secondary={{ href: "#credentials", label: "Her training" }} />
         <p className="mt-7 text-sm text-faint">
-          Mission Valley + Chula Vista · by appointment
+          Mission Valley · by appointment
         </p>
       </PageHero>
 

@@ -420,7 +420,7 @@ function Hero() {
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
         <div>
-          <p className="eyebrow">Boutique esthetician studio · Mission Valley + Chula Vista, San Diego</p>
+          <p className="eyebrow">Boutique esthetician studio · Mission Valley, San Diego</p>
           <h1 className="mt-5 font-display text-5xl font-medium leading-[1.05] tracking-tight text-gold-display sm:text-6xl lg:text-7xl">
             Fresh Face{" "}
             <span className="italic text-gold-display">Spa</span>
@@ -1059,54 +1059,6 @@ function Contact() {
                   Parking &amp; directions →
                 </a>
               </p>
-              <div className="mt-6 border-t border-ivory/15 pt-5">
-                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white">
-                  Chula Vista
-                </p>
-                <p className="mt-2 flex items-start gap-3">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    className="mt-0.5 h-5 w-5 shrink-0 text-sand"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=940+Eastlake+Parkway+Suite+16+Chula+Vista+CA+91914"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline-offset-4 transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-sage-deep rounded"
-                  >
-                    Sola Salon Studios
-                    <br />
-                    940 Eastlake Parkway, Suite 16
-                    <br />
-                    Chula Vista, CA 91914
-                  </a>
-                </p>
-                <p className="mt-3 flex items-start gap-3">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    className="mt-0.5 h-5 w-5 shrink-0 text-sand"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
-                  <span>Open Sundays &amp; Mondays only</span>
-                </p>
-              </div>
             </address>
             <a
               href={BOOKING_URL}
