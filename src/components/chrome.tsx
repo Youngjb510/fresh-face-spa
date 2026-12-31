@@ -17,6 +17,7 @@ export const PAGE_LINKS = [
   { path: "/high-end-esthetician/", label: "High-end esthetician" },
   { path: "/gift-cards/", label: "Gift cards" },
   { path: "/how-to-find-us/", label: "How to find us" },
+  { path: "/terms/", label: "Terms of service" },
 ];
 
 function sectionHref(id: string, home: boolean) {
