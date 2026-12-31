@@ -85,10 +85,27 @@ function Terms() {
               online booking menu
             </a>
             , over the phone at <Phone />, or in person at the studio. Online booking is handled
-            by Yocale, so Yocale&rsquo;s own Terms of Use and Privacy Policy also apply to that
-            booking. Appointments are subject to availability. If you need to change or cancel an
-            appointment, please call or text the studio at <Phone /> as early as you can so the
-            time can be offered to someone else.
+            by Yocale, so Yocale&rsquo;s own{" "}
+            <a
+              href="https://www.yocale.com/terms-of-use"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              Terms of Use
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://www.yocale.com/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              Privacy Policy
+            </a>{" "}
+            also apply to that booking. Appointments are subject to availability. If you need to
+            cancel or reschedule an appointment, please give at least 24 hours&rsquo; notice by
+            calling or texting the studio at <Phone />.
           </p>
         </div>
       </Section>
