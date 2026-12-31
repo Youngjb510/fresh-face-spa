@@ -5,8 +5,8 @@ export const SHARE_TITLE = "Fresh Face Spa — Mission Valley, San Diego";
 export const SHARE_DESCRIPTION =
   "Corrective, results-driven skincare wrapped in slow, calming rituals. Book your visit — open every day 10am–7pm.";
 
-// Business details must match what the page shows. Chula Vista is open Sundays
-// and Mondays only, as Raquel confirmed. There is deliberately no aggregateRating:
+// Business details must match what the page shows: one studio, in Mission
+// Valley, open every day 10am–7pm. There is deliberately no aggregateRating:
 // Google ignores self-published ratings on a business's own site.
 export const BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
@@ -50,32 +50,6 @@ export const BUSINESS_SCHEMA = {
         "https://www.instagram.com/freshfacespasd/",
         "https://www.facebook.com/profile.php?id=61587966540511",
         "https://www.tiktok.com/@freshfacespasd",
-      ],
-    },
-    {
-      "@type": "DaySpa",
-      "@id": `${SITE_URL}/#chula-vista`,
-      name: "Fresh Face Spa, Chula Vista",
-      url: `${SITE_URL}/`,
-      image: SHARE_IMAGE,
-      description:
-        "Second Fresh Face Spa location, inside Sola Salon Studios in Chula Vista. Open Sundays and Mondays.",
-      branchOf: { "@id": `${SITE_URL}/#mission-valley` },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "940 Eastlake Parkway, Suite 16",
-        addressLocality: "Chula Vista",
-        addressRegion: "CA",
-        postalCode: "91914",
-        addressCountry: "US",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Sunday", "Monday"],
-          opens: "10:00",
-          closes: "19:00",
-        },
       ],
     },
   ],

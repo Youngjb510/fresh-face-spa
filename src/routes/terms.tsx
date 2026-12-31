@@ -51,18 +51,13 @@ function Terms() {
         <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-mute">
           <p>
             Fresh Face Spa is a boutique esthetician studio owned and operated by Raquel
-            Cartlidge, Licensed Esthetician (LE). The studio has two San Diego locations:
+            Cartlidge, Licensed Esthetician (LE). The studio is in San Diego's Mission Valley:
           </p>
           <ul className="space-y-3">
             <li>
               <span className="font-semibold text-ink">Mission Valley</span> — 1640 Camino Del
               Rio N, Ste 206, Rm 116, San Diego, CA 92108. Open Monday to Sunday, 10:00 AM –
               7:00 PM.
-            </li>
-            <li>
-              <span className="font-semibold text-ink">Chula Vista</span> — Sola Salon Studios,
-              940 Eastlake Parkway, Suite 16, Chula Vista, CA 91914. Open Sundays and Mondays,
-              10:00 AM – 7:00 PM.
             </li>
           </ul>
           <p>
