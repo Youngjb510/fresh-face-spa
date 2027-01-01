@@ -14,8 +14,8 @@ export type MenuService = {
   slug: string;
   // Path of this treatment's own page.
   page: string;
-  // Extra facts the client supplied, shown in the "Good to know" section.
-  goodToKnow?: { label: string; text: string }[];
+  // Questions and answers for the FAQ section on this treatment's page.
+  faq?: { q: string; a: string }[];
 };
 
 export const SERVICES: MenuService[] = [
@@ -40,6 +40,44 @@ export const SERVICES: MenuService[] = [
     idealFor: "All skin types, including sensitive, congested, dry or aging skin.",
     included: ["Double Cleanse", "Exfoliation (enzyme mask)", "Extraction/steam", "Mask (depends on your skin type)", "Facial massage (hand & shoulder)", "LED light", "Serum, moisturizer, SPF"],
     addOns: ["Dermaplaning — $25", "Microdermabrasion — $30"],
+    faq: [
+      {
+        q: "What is a Customized Facial?",
+        a: "A facial tailored to your skin type and concerns, with the mask and other details chosen for you.",
+      },
+      {
+        q: "How do I know if it's right for me?",
+        a: "It's a good choice if you're not sure which facial to book. Raquel will look at your skin and discuss your concerns.",
+      },
+      {
+        q: "Is it suitable for sensitive skin?",
+        a: "Yes, it can be adjusted. Tell Raquel about allergies or reactions before your treatment.",
+      },
+      {
+        q: "Are extractions and steam included?",
+        a: "They're used when appropriate for your skin.",
+      },
+      {
+        q: "Can it help with acne?",
+        a: "It can help cleanse congested skin. Painful or cystic acne should be seen by a dermatologist.",
+      },
+      {
+        q: "Is there downtime?",
+        a: "Usually none, though skin may be pink for a short time, especially after extractions.",
+      },
+      {
+        q: "Can I add dermaplaning or microdermabrasion?",
+        a: "Dermaplaning is $25 and microdermabrasion is $30. Raquel can tell you whether they suit your skin.",
+      },
+      {
+        q: "How should I prepare?",
+        a: "Tell Raquel about retinoids, acne medication, recent peels, sunburn or pregnancy.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $125 and takes 70 minutes.",
+      },
+    ],
   },
   {
     name: "Chemical Peel with Facial",
@@ -51,6 +89,28 @@ export const SERVICES: MenuService[] = [
     idealFor: "Anti-aging, sun damaged, hyperpigmentation or breakout prone skin.",
     included: ["Double cleanse", "Light exfoliation", "Extraction (if needed)", "Facial massage (hand & shoulder)", "Chemical peel Jessner by Circadia"],
     addOns: [],
+    faq: [
+      {
+        q: "Will my skin peel, and for how long?",
+        a: "You may have tightness, redness or flaking. Flaking often starts after 2 to 3 days and can last up to a week. Some people barely peel.",
+      },
+      {
+        q: "Who shouldn't get a Jessner peel?",
+        a: "Don't book if you're pregnant or breastfeeding, have taken isotretinoin recently, or have sunburn, broken skin or an active cold sore. Tell Raquel about allergies (especially to aspirin or salicylates), a history of cold sores or keloid scars, darker marks after irritation, and any medications.",
+      },
+      {
+        q: "How should I prepare?",
+        a: "Avoid tanning, waxing, scrubs, acids and retinoids for about a week beforehand, or as Raquel directs. Don't stop a prescription without asking your prescriber.",
+      },
+      {
+        q: "What aftercare do I need?",
+        a: "Use a gentle cleanser, moisturizer and daily SPF 30 or higher. Don't pick or scrub. Avoid heavy sweating, saunas and direct sun while you heal. Contact Raquel about blisters, swelling or worsening pain, and get medical care if it's severe.",
+      },
+      {
+        q: "How many sessions might I need?",
+        a: "It depends on your skin and goals. A series of 3 to 6 peels, about 3 to 4 weeks apart, is common.",
+      },
+    ],
   },
   {
     name: "Liquid Microneedling (needle-less)",
@@ -62,6 +122,40 @@ export const SERVICES: MenuService[] = [
     idealFor: "Hyperpigmentation, dull skin, uneven skin tone, acne scars and texture.",
     included: ["Double cleanse", "Exfoliation", "Light extraction (if needed) / steam", "Facial massage (hand & shoulder)", "Mask", "Serum, SPF"],
     addOns: [],
+    faq: [
+      {
+        q: "What is liquid microneedling?",
+        a: "A treatment in which tiny needle-like particles called spicules are massaged into the skin. No needling device is used.",
+      },
+      {
+        q: "How is it different from traditional microneedling?",
+        a: "Traditional microneedling uses fine needles to make controlled punctures. This is a different, surface-level treatment, and results aren't equivalent.",
+      },
+      {
+        q: "Does it hurt?",
+        a: "It can feel prickly or sting, and you may feel that when touching your skin for a few days.",
+      },
+      {
+        q: "Is there downtime?",
+        a: "You may have redness, sensitivity or light flaking. How long it lasts varies.",
+      },
+      {
+        q: "Can it help with acne scars?",
+        a: "It may improve the look of texture and marks. It won't remove deep or pitted scars.",
+      },
+      {
+        q: "Who should check before booking?",
+        a: "Tell Raquel if you're pregnant or breastfeeding, have active acne, eczema, rosacea, sunburn or broken skin, have allergies (including to marine ingredients such as sponge), scar easily, or take or recently took isotretinoin.",
+      },
+      {
+        q: "What should I do afterward?",
+        a: "Wear sunscreen, keep skin moisturized, and avoid scrubs, acids, retinoids and heavy sun until it settles.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $175 and takes 75 minutes.",
+      },
+    ],
   },
   {
     name: "Microdermabrasion",
@@ -73,14 +167,38 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Exfoliation", "Light extraction/steam", "Mask", "Facial massage (hand & shoulder)", "LED light", "Serum, moisturizer, SPF"],
     addOns: [],
-    goodToKnow: [
+    faq: [
       {
-        label: "Aftercare",
-        text: "No steam, avoid sun exposure, no gym for 24 hours, and drink lots of water.",
+        q: "What is microdermabrasion?",
+        a: "A physical exfoliation treatment that removes dead surface skin, leaving it smoother and brighter.",
       },
       {
-        label: "Adding it to another treatment",
-        text: "If microdermabrasion is being added to another treatment, wait 2 weeks or until any redness is gone.",
+        q: "Does it hurt?",
+        a: "It usually feels like light scratching or suction. Tell Raquel if it's uncomfortable.",
+      },
+      {
+        q: "Is there downtime?",
+        a: "Usually little or none, though skin may be pink or sensitive for a short time.",
+      },
+      {
+        q: "Can it help with clogged pores?",
+        a: "It can help clear surface buildup. It isn't a treatment for inflamed or cystic acne.",
+      },
+      {
+        q: "How should I prepare?",
+        a: "Avoid sunburn, waxing and strong exfoliants or retinoids for several days beforehand. Raquel can tell you how long to stop.",
+      },
+      {
+        q: "What should I do afterward?",
+        a: "No steam, avoid sun exposure, no gym for 24 hours, and drink lots of water. Wear sunscreen, moisturize and avoid scrubs, acids and retinoids for a few days.",
+      },
+      {
+        q: "Can I add microdermabrasion to another treatment?",
+        a: "If microdermabrasion is being added to another treatment, wait 2 weeks or until any redness is gone.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $135 and takes 70 minutes.",
       },
     ],
   },
@@ -94,6 +212,40 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Exfoliation (enzyme mask)", "Extraction/steam", "RF skin tightening", "Facial massage (hand & shoulder)", "Mask", "LED light", "Serum, moisturizer, SPF"],
     addOns: ["Dermaplaning — $25"],
+    faq: [
+      {
+        q: "What is the Hydra Glow Facial?",
+        a: "A facial with hydrodermabrasion, exfoliation, extractions, RF skin tightening, massage, a mask and LED light.",
+      },
+      {
+        q: "What does hydrodermabrasion do?",
+        a: "It uses water-based suction to exfoliate and cleanse while adding hydration.",
+      },
+      {
+        q: "What is RF skin tightening?",
+        a: "Radiofrequency gently warms the skin to help it look firmer. Results are gradual and vary.",
+      },
+      {
+        q: "Can it help with acne?",
+        a: "It can help cleanse congested skin. Painful or cystic acne should be seen by a dermatologist.",
+      },
+      {
+        q: "Is there downtime?",
+        a: "Usually little or none, though you may be pink for a short time.",
+      },
+      {
+        q: "Who should check before booking?",
+        a: "Tell Raquel if you're pregnant, have a pacemaker or other implanted device, have metal implants, take or recently took isotretinoin, or have irritated or broken skin. RF or other steps may not be suitable.",
+      },
+      {
+        q: "Can I add dermaplaning?",
+        a: "Yes, for $25, if your skin is suitable.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $175 and takes 75 minutes.",
+      },
+    ],
   },
   {
     name: "Oxygen Glow Facial",
@@ -105,6 +257,16 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Light exfoliation", "Customized oxygen infusion misting", "Signature facial & shoulder massage", "Protective barrier hydration"],
     addOns: [],
+    faq: [
+      {
+        q: "What is an oxygen facial?",
+        a: "A facial that uses oxygen to apply a hydrating mist or serum to the skin.",
+      },
+      {
+        q: "How is it different from the Customized Facial?",
+        a: "This one centers on hydration and oxygen misting. The Customized Facial is adjusted to your wider skin concerns.",
+      },
+    ],
   },
   {
     name: "Anti Aging Facial",
@@ -116,6 +278,36 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Exfoliation", "Facial massage (hand & shoulder)", "Mask (lifting & firming)", "LED light", "Serum, moisturizer, SPF"],
     addOns: ["Dermaplaning — $20"],
+    faq: [
+      {
+        q: "What is the Anti-Aging Facial?",
+        a: "A facial with exfoliation, massage, a firming peptide mask and LED light, for skin that looks tired or shows fine lines.",
+      },
+      {
+        q: "What results can I expect?",
+        a: "Skin may look smoother, firmer and more refreshed. Results vary and aren't permanent.",
+      },
+      {
+        q: "Will it remove deep wrinkles?",
+        a: "No. It can soften how lines look, but deep wrinkles need other treatments from a medical provider.",
+      },
+      {
+        q: "Is there downtime?",
+        a: "Usually none, though you may be a little pink afterward.",
+      },
+      {
+        q: "Who should check before booking?",
+        a: "Tell Raquel if you're pregnant or breastfeeding, have allergies or irritated skin, are light-sensitive, take medication that increases light sensitivity, or use retinoids.",
+      },
+      {
+        q: "Can I add dermaplaning?",
+        a: "Yes, for $20, if your skin is suitable.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $135 and takes 80 minutes.",
+      },
+    ],
   },
   {
     name: "Teen Clarifying Facial",
@@ -127,14 +319,34 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double Cleanse", "Exfoliation", "Light extraction (if needed) / steam", "Mask", "Serum, moisturizer, SPF"],
     addOns: [],
-    goodToKnow: [
+    faq: [
       {
-        label: "Age & consent",
-        text: "Teens can start at age 15 with a parent-signed consent.",
+        q: "What is a teen facial?",
+        a: "A gentle facial for skin affected by hormonal changes, excess oil and early breakouts.",
       },
       {
-        label: "How often",
-        text: "Frequency depends on the severity of the skin; best every month.",
+        q: "Can it help with teen acne?",
+        a: "It cleanses oily, congested skin and can help with early breakouts. Persistent, painful or scarring acne should be seen by a dermatologist.",
+      },
+      {
+        q: "What age is it for?",
+        a: "Teens can start at age 15.",
+      },
+      {
+        q: "Does a parent need to come or sign consent?",
+        a: "A parent or guardian signs a consent form before the appointment.",
+      },
+      {
+        q: "Are extractions always included?",
+        a: "No, light extractions are done only if needed.",
+      },
+      {
+        q: "What if my teen uses acne medication?",
+        a: "Tell Raquel before booking, including about prescriptions such as isotretinoin or tretinoin, because some treatments may not be suitable.",
+      },
+      {
+        q: "How often should a teen get a facial?",
+        a: "It depends on the severity of the skin; every month is best.",
       },
     ],
   },
@@ -148,14 +360,22 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Deep pore cleansing", "Gentle exfoliation to prevent ingrown hairs", "Clinical botanical hydration to calm razor burn", "Signature 10-minute face, neck & shoulder massage"],
     addOns: [],
-    goodToKnow: [
+    faq: [
       {
-        label: "Beard & shaving",
-        text: "Can be done with a beard; shaving before the facial is fine.",
+        q: "Should I shave before my facial?",
+        a: "Shaving beforehand is fine.",
       },
       {
-        label: "How often",
-        text: "Recommended every month or 3–4 weeks.",
+        q: "Can I get it if I have a beard?",
+        a: "Yes, the facial can be done with a beard.",
+      },
+      {
+        q: "Is this my first facial? What should I expect?",
+        a: "Raquel will go over your skin concerns, then cleanse, exfoliate, hydrate and massage.",
+      },
+      {
+        q: "How often should I book?",
+        a: "Every month or every 3 to 4 weeks is recommended.",
       },
     ],
   },
@@ -169,6 +389,32 @@ export const SERVICES: MenuService[] = [
     idealFor: null,
     included: ["Double cleanse", "Exfoliation", "Extraction (if needed)", "Back massage", "Mask"],
     addOns: ["Microdermabrasion — $25"],
+    faq: [
+      {
+        q: "What is a back facial?",
+        a: "It's a facial-style treatment for your back, with cleansing, exfoliation, extractions if needed, a mask and a back massage.",
+      },
+      {
+        q: "Can it help with back acne?",
+        a: "It can help cleanse congested skin. See a dermatologist for painful, deep or scarring breakouts.",
+      },
+      {
+        q: "Does it hurt?",
+        a: "Extractions can be a little uncomfortable. Tell Raquel if you want her to adjust or stop.",
+      },
+      {
+        q: "Should I get it before a wedding or event?",
+        a: "Book at least a week ahead so any redness can settle, and try it well before the big day if it's your first time.",
+      },
+      {
+        q: "Can I add microdermabrasion?",
+        a: "Yes, for $25. It may not suit irritated, sunburned or actively inflamed skin.",
+      },
+      {
+        q: "How much is it and how long does it take?",
+        a: "It's $80 and takes 60 minutes.",
+      },
+    ],
   },
 ];
 
