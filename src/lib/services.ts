@@ -74,6 +74,10 @@ export const SERVICES: MenuService[] = [
         a: "Tell Raquel about retinoids, acne medication, recent peels, sunburn or pregnancy.",
       },
       {
+        q: "How often should I book?",
+        a: "Raquel recommends every month or every 3 to 4 weeks.",
+      },
+      {
         q: "How much is it and how long does it take?",
         a: "It's $125 and takes 70 minutes.",
       },
@@ -193,8 +197,8 @@ export const SERVICES: MenuService[] = [
         a: "No steam, avoid sun exposure, no gym for 24 hours, and drink lots of water. Wear sunscreen, moisturize and avoid scrubs, acids and retinoids for a few days.",
       },
       {
-        q: "Can I add microdermabrasion to another treatment?",
-        a: "If microdermabrasion is being added to another treatment, wait 2 weeks or until any redness is gone.",
+        q: "How often can I get it?",
+        a: "Wait 2 weeks between treatments, or until any redness is gone.",
       },
       {
         q: "How much is it and how long does it take?",
@@ -304,6 +308,10 @@ export const SERVICES: MenuService[] = [
         a: "Yes, for $20, if your skin is suitable.",
       },
       {
+        q: "How often should I book?",
+        a: "Raquel recommends every month or every 3 to 4 weeks.",
+      },
+      {
         q: "How much is it and how long does it take?",
         a: "It's $135 and takes 80 minutes.",
       },
@@ -409,6 +417,10 @@ export const SERVICES: MenuService[] = [
       {
         q: "Can I add microdermabrasion?",
         a: "Yes, for $25. It may not suit irritated, sunburned or actively inflamed skin.",
+      },
+      {
+        q: "What aftercare do I need?",
+        a: "No steam, avoid sun exposure, no gym for 24 hours, and drink lots of water.",
       },
       {
         q: "How much is it and how long does it take?",
