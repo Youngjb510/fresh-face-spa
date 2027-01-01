@@ -128,6 +128,19 @@ export function serviceSchema(opts: {
   };
 }
 
+// FAQ markup for a service page: one Question per item in the page's FAQ list.
+export function faqSchema(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
 // Home > section > page trail, for search results.
 export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   return {

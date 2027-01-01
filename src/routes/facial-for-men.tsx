@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   CtaBand,
-  GoodToKnow,
+  Faq,
   HeroActions,
   PageHero,
   RelatedPages,
@@ -11,9 +11,9 @@ import {
   ServiceDetail,
 } from "~/components/blocks";
 import { PageShell } from "~/components/chrome";
-import { breadcrumbSchema, pageHead, serviceSchema } from "~/lib/seo";
+import { breadcrumbSchema, faqSchema, pageHead, serviceSchema } from "~/lib/seo";
 import { getService } from "~/lib/services";
-import { g } from "~/lib/site";
+import { BOOKING_URL, g } from "~/lib/site";
 
 const PATH = "/facial-for-men/";
 const service = getService("The Gentleman's Facial");
@@ -39,6 +39,7 @@ export const Route = createFileRoute("/facial-for-men")({
           { name: "Treatments", path: "/facial-treatments/" },
           { name: service.name, path: PATH },
         ]),
+        ...(service.faq?.length ? [faqSchema(service.faq)] : []),
       ],
     }),
   component: FacialForMen,
@@ -117,13 +118,6 @@ function FacialForMen() {
       </Section>
 
       <Section tone="linen">
-        <SectionHead eyebrow="Good to know" title="Before you" accent="book" />
-        <div className="mt-12">
-          <GoodToKnow s={service} />
-        </div>
-      </Section>
-
-      <Section>
         <SectionHead
           eyebrow="Keep exploring"
           title="More from"
@@ -151,6 +145,23 @@ function FacialForMen() {
           />
         </div>
       </Section>
+
+      {service.faq?.length ? (
+        <Section>
+          <SectionHead eyebrow="FAQ" title="Common" accent="questions" />
+          <Faq faq={service.faq} />
+          <p className="mt-8 text-sm">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
+            >
+              Book the Gentleman's Facial
+            </a>
+          </p>
+        </Section>
+      ) : null}
 
       <CtaBand
         title="Ready for"

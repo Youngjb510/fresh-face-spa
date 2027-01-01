@@ -224,50 +224,24 @@ export function TreatmentCard({ s }: { s: MenuService }) {
   );
 }
 
-// Practical facts every treatment page repeats: price and time, where, booking.
-export function GoodToKnow({ s }: { s: MenuService }) {
+// The questions clients ask before booking, as a native accordion: every item
+// closed by default, no JavaScript.
+export function Faq({ faq }: { faq: { q: string; a: string }[] }) {
   return (
-    <div className="grid gap-5 md:grid-cols-3">
-      <div className="card">
-        <p className="eyebrow">Price &amp; time</p>
-        <p className="mt-3 font-display text-3xl font-medium text-gold-display">{s.price}</p>
-        <p className="mt-1 text-sm text-mute">{s.duration ?? "Duration varies"} · by appointment</p>
-      </div>
-      <div className="card">
-        <p className="eyebrow">Where to find us</p>
-        <p className="mt-3 text-sm leading-relaxed text-mute">
-          1640 Camino Del Rio N, Ste 206, Rm 116, San Diego, CA 92108
-          <br />
-          Open every day, 10am – 7pm
-        </p>
-        <p className="mt-3 text-sm">
-          <a
-            href={g("/how-to-find-us/")}
-            className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
-          >
-            Parking &amp; directions →
-          </a>
-        </p>
-      </div>
-      <div className="card">
-        <p className="eyebrow">Book online</p>
-        <p className="mt-3 text-sm leading-relaxed text-mute">
-          Pick a time that suits you, or call the studio with any questions.
-        </p>
-        <p className="mt-3 text-sm">
-          <a
-            href={PHONE_TEL}
-            className="font-semibold text-gold underline-offset-4 hover:text-gold-display hover:underline"
-          >
-            Call {PHONE_DISPLAY}
-          </a>
-        </p>
-      </div>
-      {s.goodToKnow?.map((item) => (
-        <div key={item.label} className="card">
-          <p className="eyebrow">{item.label}</p>
-          <p className="mt-3 text-sm leading-relaxed text-mute">{item.text}</p>
-        </div>
+    <div className="mt-12 max-w-3xl space-y-4">
+      {faq.map((item) => (
+        <details key={item.q} className="card group open:border-sage">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-5 font-display text-lg font-medium text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2 focus-visible:ring-offset-ivory sm:text-xl [&::-webkit-details-marker]:hidden">
+            <span>{item.q}</span>
+            <span
+              aria-hidden="true"
+              className="mt-1 shrink-0 text-base leading-none text-sage-deep transition-transform group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed text-mute">{item.a}</p>
+        </details>
       ))}
     </div>
   );

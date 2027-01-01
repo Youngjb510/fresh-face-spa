@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import {
   CtaBand,
-  GoodToKnow,
+  Faq,
   HeroActions,
   PageHero,
   Section,
@@ -11,7 +11,7 @@ import {
   TreatmentCard,
 } from "~/components/blocks";
 import { PageShell } from "~/components/chrome";
-import { breadcrumbSchema, pageHead, serviceSchema } from "~/lib/seo";
+import { breadcrumbSchema, faqSchema, pageHead, serviceSchema } from "~/lib/seo";
 import { getServiceBySlug } from "~/lib/services";
 import { g } from "~/lib/site";
 import { TREATMENT_PAGES } from "~/lib/treatments";
@@ -46,6 +46,7 @@ export const Route = createFileRoute("/facial-treatments/$slug")({
           { name: "Treatments", path: "/facial-treatments/" },
           { name: service.name, path: service.page },
         ]),
+        ...(service.faq?.length ? [faqSchema(service.faq)] : []),
       ],
     });
   },
@@ -85,13 +86,6 @@ function TreatmentPage() {
       </Section>
 
       <Section>
-        <SectionHead eyebrow="Good to know" title="Before you" accent="book" />
-        <div className="mt-12">
-          <GoodToKnow s={service} />
-        </div>
-      </Section>
-
-      <Section tone="linen">
         <SectionHead
           eyebrow="Keep exploring"
           title="Other"
@@ -113,6 +107,13 @@ function TreatmentPage() {
           </a>
         </p>
       </Section>
+
+      {service.faq?.length ? (
+        <Section tone="linen">
+          <SectionHead eyebrow="FAQ" title="Common" accent="questions" />
+          <Faq faq={service.faq} />
+        </Section>
+      ) : null}
 
       <CtaBand
         title="Book your"
